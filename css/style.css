@@ -3,4 +3,3 @@
 .site-footer{background:#760A12;color:#fff;text-align:center;padding:28px 18px}
 .developer-credit{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px}
 .developer-photo{width:54px;height:54px;object-fit:cover;border-radius:50%;border:2px solid #fff}
-@media(max-width:700px){.site-header nav{top:70px}}
