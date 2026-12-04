@@ -1,27 +1,57 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Live location tracking map"><title>Live Current Location | ROHIT HOTEL</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
-.location-page{min-height:75vh;padding:55px 7%;background:#EAF5F8}.location-panel{max-width:1050px;margin:auto;background:white;padding:28px;border-radius:18px;box-shadow:0 8px 28px #073e5218}.location-panel h1{color:#126B86;font:clamp(2rem,4vw,3rem) Georgia,serif}.location-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:20px 0}.location-actions button{background:#126B86;color:#fff;border:0;border-radius:28px;padding:12px 20px;cursor:pointer;font-weight:700}#liveMap{height:460px;width:100%;border-radius:14px;z-index:1}.location-status{padding:12px 15px;background:#EAF5F8;border-radius:10px;color:#183342;margin:14px 0}.location-note{color:#637783;font-size:.9rem}.live-indicator{display:inline-flex;align-items:center;gap:8px;color:#14734d;font-weight:700}.live-dot{width:9px;height:9px;border-radius:50%;background:#18a56b;box-shadow:0 0 0 4px #18a56b22}@media(max-width:600px){.location-page{padding:28px 4%}.location-panel{padding:18px}#liveMap{height:380px}}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Live location tracking map"><title>Live Current Location | ROHIT HOTEL</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css"><style>
+.location-page{min-height:75vh;padding:55px 7%;background:#EAF5F8}.location-panel{max-width:1050px;margin:auto;background:white;padding:28px;border-radius:18px;box-shadow:0 8px 28px #073e5218}.location-panel h1{color:#126B86;font:clamp(2rem,4vw,3rem) Georgia,serif}.location-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:20px 0}.location-actions button{background:#126B86;color:#fff;border:0;border-radius:28px;padding:12px 20px;cursor:pointer;font-weight:700}#liveMap{height:460px;width:100%;border-radius:14px;z-index:1}.location-status{padding:12px 15px;background:#EAF5F8;border-radius:10px;color:#183342;margin:14px 0}.route-summary{padding:12px 15px;background:#f2f8fa;border:1px solid #d5e9ee;border-radius:10px;margin:12px 0;color:#183342}.route-summary strong{color:#126B86}.leaflet-routing-container{max-width:min(340px,85vw);max-height:230px;overflow:auto;border-radius:10px}.location-note{color:#637783;font-size:.9rem}.live-indicator{display:inline-flex;align-items:center;gap:8px;color:#14734d;font-weight:700}.live-dot{width:9px;height:9px;border-radius:50%;background:#18a56b;box-shadow:0 0 0 4px #18a56b22}@media(max-width:600px){.location-page{padding:28px 4%}.location-panel{padding:18px}#liveMap{height:380px}}
 </style></head><body>
-<div class="location-page"><div class="location-panel"><p class="eyebrow">ROHIT HOTEL · BANARAS &amp; BHADOHI</p><h1>Live Current Location</h1><p>Your device location will update automatically on this map. Allow location access when your browser asks.</p><div class="location-actions"><span class="live-indicator"><span class="live-dot"></span> LIVE TRACKING</span><button id="retryBtn" type="button" hidden>Reconnect Location</button></div><div id="locationStatus" class="location-status" role="status" aria-live="polite">Starting live location… Please allow location permission in your browser.</div><div id="liveMap" aria-label="Map continuously showing your current location"></div><p class="location-note">Live updates continue while this page is open and your device/browser provides location updates. Browsers may pause updates in the background or when the page is closed. Your coordinates are displayed on this page and are not saved or sent to ROHIT HOTEL. Location access requires HTTPS.</p><p><a class="btn" href="index.html">Back to ROHIT HOTEL</a></p></div></div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>
-const map=L.map('liveMap').setView([25.3,82.9],7);
+<div class="location-page"><div class="location-panel"><p class="eyebrow">ROHIT HOTEL · BANARAS &amp; BHADOHI</p><h1>Live Location &amp; Route to Hotel</h1><p>Your device location updates automatically. The map shows the route from your live position to ROHIT HOTEL. Allow location access when your browser asks.</p><div class="location-actions"><span class="live-indicator"><span class="live-dot"></span> LIVE TRACKING</span><button id="retryBtn" type="button" hidden>Reconnect Location</button></div><div id="locationStatus" class="location-status" role="status" aria-live="polite">Starting live location… Please allow location permission in your browser.</div><div id="routeSummary" class="route-summary" role="status">Waiting for your live location to calculate the route to ROHIT HOTEL…</div><div id="liveMap" aria-label="Map showing your live location and route to ROHIT HOTEL"></div><p class="location-note">The route is recalculated as your live position changes. Follow the route instructions shown on the map; for turn-by-turn voice navigation, open Google Maps using the button below. Live updates may pause when this page is in the background or closed. Your coordinates are displayed on this page and are not saved or sent to ROHIT HOTEL. Location access requires HTTPS.</p><p><a class="btn" id="googleDirections" href="https://www.google.com/maps/dir/?api=1&amp;destination=25.349566452308427%2C83.00041304014718&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Open Turn-by-Turn Directions in Google Maps</a> <a class="btn" href="index.html">Back to ROHIT HOTEL</a></p></div></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js"></script><script>
+const HOTEL_DESTINATION=L.latLng(25.349566452308427,83.00041304014718);
+const map=L.map('liveMap').setView(HOTEL_DESTINATION,14);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
-let marker=null,accuracyCircle=null,watchId=null,hasFirstFix=false;
-const statusBox=document.getElementById('locationStatus'),retryBtn=document.getElementById('retryBtn');
+const hotelIcon=L.divIcon({className:'hotel-destination-marker',html:'<div style="background:#126B86;color:white;border:2px solid white;border-radius:50% 50% 50% 0;width:34px;height:34px;transform:rotate(-45deg);display:grid;place-items:center;box-shadow:0 2px 8px #0005"><span style="transform:rotate(45deg);font-size:17px">⌂</span></div>',iconSize:[38,38],iconAnchor:[19,38]});
+L.marker(HOTEL_DESTINATION,{icon:hotelIcon}).addTo(map).bindPopup('<strong>ROHIT HOTEL</strong><br>Hotel destination');
+let marker=null,accuracyCircle=null,watchId=null,hasFirstFix=false,routingControl=null,lastRouteOrigin=null,lastRouteTime=0;
+const statusBox=document.getElementById('locationStatus'),retryBtn=document.getElementById('retryBtn'),routeSummary=document.getElementById('routeSummary');
+function distanceMetres(a,b){return map.distance(a,b);}
+function updateRoute(origin){
+ const now=Date.now();
+ if(lastRouteOrigin && distanceMetres(origin,lastRouteOrigin)<40 && now-lastRouteTime<15000)return;
+ lastRouteOrigin=origin;lastRouteTime=now;
+ routeSummary.textContent='Calculating driving route to ROHIT HOTEL…';
+ if(!routingControl){
+  routingControl=L.Routing.control({
+   waypoints:[origin,HOTEL_DESTINATION],routeWhileDragging:false,show:true,addWaypoints:false,
+   draggableWaypoints:false,fitSelectedRoutes:false,showAlternatives:false,
+   lineOptions:{styles:[{color:'#126B86',opacity:.9,weight:6}]},
+   createMarker:function(){return null;},
+   router:L.Routing.osrmv1({serviceUrl:'https://router.project-osrm.org/route/v1'})
+  }).addTo(map);
+  routingControl.on('routesfound',event=>{
+   const route=event.routes[0],km=(route.summary.totalDistance/1000).toFixed(1),mins=Math.round(route.summary.totalTime/60);
+   routeSummary.innerHTML='<strong>Route to ROHIT HOTEL:</strong> '+km+' km · about '+mins+' min by road. Follow the route instructions on the map.';
+  });
+  routingControl.on('routingerror',()=>{
+   routeSummary.textContent='Could not calculate the route right now. Check your internet connection or use Google Maps turn-by-turn directions below.';
+  });
+ }else{
+  routingControl.setWaypoints([origin,HOTEL_DESTINATION]);
+ }
+}
 function stopWatching(){if(watchId!==null){navigator.geolocation.clearWatch(watchId);watchId=null;}}
 function startLiveLocation(){
  if(!('geolocation' in navigator)){statusBox.textContent='Geolocation is not supported by this browser.';retryBtn.hidden=false;return;}
- stopWatching();retryBtn.hidden=true;hasFirstFix=false;
+ stopWatching();retryBtn.hidden=true;hasFirstFix=false;lastRouteOrigin=null;lastRouteTime=0;
  statusBox.textContent='Requesting location permission and starting live tracking…';
  watchId=navigator.geolocation.watchPosition(position=>{
-  const lat=position.coords.latitude,lon=position.coords.longitude,accuracy=position.coords.accuracy;
-  if(!marker){marker=L.marker([lat,lon]).addTo(map).bindPopup('Your current location');}
-  else marker.setLatLng([lat,lon]);
-  if(!accuracyCircle){accuracyCircle=L.circle([lat,lon],{radius:accuracy,color:'#126B86',fillColor:'#35A6B8',fillOpacity:.15}).addTo(map);}
-  else accuracyCircle.setLatLng([lat,lon]).setRadius(accuracy);
-  if(!hasFirstFix){map.setView([lat,lon],16);hasFirstFix=true;}else{map.panTo([lat,lon],{animate:true,duration:.5});}
+  const lat=position.coords.latitude,lon=position.coords.longitude,accuracy=position.coords.accuracy,here=L.latLng(lat,lon);
+  if(!marker){marker=L.marker(here).addTo(map).bindPopup('Your live current location');}
+  else marker.setLatLng(here);
+  if(!accuracyCircle){accuracyCircle=L.circle(here,{radius:accuracy,color:'#126B86',fillColor:'#35A6B8',fillOpacity:.15}).addTo(map);}
+  else accuracyCircle.setLatLng(here).setRadius(accuracy);
+  if(!hasFirstFix){map.fitBounds(L.latLngBounds([here,HOTEL_DESTINATION]).pad(.18));hasFirstFix=true;}
+  else{map.panTo(here,{animate:true,duration:.5});}
   const time=new Date(position.timestamp).toLocaleTimeString();
   statusBox.textContent='Live location updating · Accuracy about '+Math.round(accuracy)+' metres · Last update '+time;
+  updateRoute(here);
  },error=>{
   const messages={1:'Location permission was denied. Enable location permission for this website in browser settings, then select Reconnect Location.',2:'Your location is temporarily unavailable. Check device location services; the map will keep trying.',3:'Location update timed out. The browser will keep trying to get your position.'};
   statusBox.textContent=messages[error.code]||'Unable to read location. Check your device settings.';
