@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore ROHIT HOTEL room options and indicative rates.">
+  <title>Rooms & Rates | ROHIT HOTEL</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .rooms-hero{background:linear-gradient(120deg,#073E52,#126B86 65%,#35A6B8);color:#fff;padding:76px 7%;text-align:center}
+    .rooms-hero .eyebrow{color:#b8edf2}.rooms-hero h1{font:clamp(2.5rem,5vw,4rem)/1.1 Georgia,serif;margin:10px 0}.rooms-hero p{max-width:650px;margin:0 auto;color:#e5f6f8}
+    .rooms-wrap{padding:58px 7%;max-width:1400px;margin:auto}.rooms-toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+    .rooms-toolbar input{padding:12px 15px;border:1px solid #c9dfe5;border-radius:30px;min-width:min(100%,280px);font:inherit}
+    .rooms-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+    .room-card{background:#fff;border-radius:17px;overflow:hidden;box-shadow:0 8px 28px #123b4a16;border:1px solid #e3eef1}
+    .room-card img{width:100%;height:225px;object-fit:cover;background:#eaf5f8}
+    .room-info{padding:21px}.room-info h2{font:700 1.35rem/1.2 Arial,sans-serif;margin:0 0 8px;color:#126B86}
+    .room-info p{color:#637783;min-height:50px;margin:8px 0 14px}
+    .room-meta{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid #e7eff1;padding-top:14px}
+    .room-price{font-size:1.3rem;font-weight:800;color:#126B86}.room-price small{font-size:.75rem;font-weight:500;color:#637783}
+    .room-cta{display:inline-block;background:#126B86;color:#fff;padding:9px 16px;border-radius:25px;font-size:.9rem;font-weight:700}
+    .data-note{margin:25px 0 0;padding:16px 18px;background:#fff8e8;border-left:4px solid #d89a24;border-radius:8px;color:#634b1c}
+    .load-state{text-align:center;padding:45px;color:#637783}.rooms-empty{grid-column:1/-1;text-align:center;padding:40px;color:#637783}
+    .page-nav{display:flex;justify-content:space-between;align-items:center;padding:16px 7%;background:#fff;box-shadow:0 3px 16px #0001;position:sticky;top:0;z-index:5}
+    .page-nav .brand{font-size:1.2rem;font-weight:800;letter-spacing:.07em;color:#126B86}.page-nav nav{display:flex;gap:22px;align-items:center}.page-nav nav a{font-weight:600}.page-nav nav a:hover{color:#35A6B8}
+    @media(max-width:900px){.rooms-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:600px){.rooms-grid{grid-template-columns:1fr}.page-nav{align-items:flex-start;gap:12px;flex-direction:column}.page-nav nav{gap:14px;flex-wrap:wrap;font-size:.9rem}.rooms-wrap{padding:42px 5%}}
+  </style>
+</head>
+<body>
+  <header class="page-nav">
+    <a class="brand" href="index.html">ROHIT HOTEL</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="rooms.html" aria-current="page">Rooms</a>
+      <a href="my-location.html">Location</a>
+      <a href="index.html#booking">Book Now</a>
+    </nav>
+  </header>
+  <main>
+    <section class="rooms-hero">
+      <p class="eyebrow">REST EASY · FEEL AT HOME</p>
+      <h1>Rooms &amp; Rates</h1>
+      <p>Explore room options at ROHIT HOTEL. Room information and rates on this page are loaded from our central hotel data CSV.</p>
+    </section>
+    <section class="rooms-wrap">
+      <div class="rooms-toolbar">
+        <div><p class="eyebrow">YOUR STAY, YOUR WAY</p><h2 style="margin:0">Choose your room</h2></div>
+        <input id="roomSearch" type="search" placeholder="Search rooms..." aria-label="Search rooms">
+      </div>
+      <div id="roomsGrid" class="rooms-grid" aria-live="polite"><div class="load-state">Loading rooms from hotel data…</div></div>
+      <p class="data-note"><strong>Rate notice:</strong> These are sample / unverified rates for website setup. Please confirm actual room prices, facilities and availability directly with the hotel before booking. No live room availability is connected.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><p>© <span id="year"></span> ROHIT HOTEL · Comfort · Care · Convenience</p><p><a href="index.html">Back to homepage</a></p></footer>
+  <script>
+    const ROOMS_CSV_URL = "https://rohithotels.github.io/hoteldata/master-data/rooms.csv";
+    const grid = document.getElementById("roomsGrid");
+    const search = document.getElementById("roomSearch");
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function parseCSV(text) {
+      const rows = []; let row = [], cell = "", quoted = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i], next = text[i + 1];
+        if (ch === '"' && quoted && next === '"') { cell += '"'; i++; }
+        else if (ch === '"') quoted = !quoted;
+        else if (ch === ',' && !quoted) { row.push(cell); cell = ""; }
+        else if ((ch === "\n" || ch === "\r") && !quoted) {
+          if (ch === "\r" && next === "\n") i++;
+          row.push(cell); if (row.some(v => v.trim())) rows.push(row);
+          row = []; cell = "";
+        } else cell += ch;
+      }
+      if (cell.length || row.length) { row.push(cell); rows.push(row); }
+      const headers = (rows.shift() || []).map(v => v.trim());
+      return rows.map(values => Object.fromEntries(headers.map((h, i) => [h, (values[i] || "").trim()])));
+    }
+
+    let rooms = [];
+    function renderRooms(filter = "") {
+      const matches = rooms.filter(room => room.room_name.toLowerCase().includes(filter.toLowerCase()));
+      if (!matches.length) { grid.innerHTML = '<p class="rooms-empty">No matching rooms found.</p>'; return; }
+      grid.innerHTML = matches.map(room => {
+        const price = Number(room.price_inr_per_night);
+        const safeName = room.room_name.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+        const safeDesc = room.description.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+        const image = /^https:\/\//i.test(room.image_url) ? room.image_url : "";
+        return '<article class="room-card">' +
+          '<img src="' + image + '" alt="' + safeName + '" loading="lazy" onerror="this.style.display=\'none\'">' +
+          '<div class="room-info"><h2>' + safeName + '</h2><p>' + safeDesc + '</p>' +
+          '<div class="room-meta"><span><strong>' + room.max_guests + '</strong> guests</span>' +
+          '<span class="room-price">' + (Number.isFinite(price) ? '₹' + price.toLocaleString('en-IN') : 'Ask hotel') + ' <small>/ night*</small></span></div>' +
+          '<p style="min-height:0;margin:14px 0 0"><a class="room-cta" href="index.html#booking">Enquire / Book</a></p></div></article>';
+      }).join("");
+    }
+
+    fetch(ROOMS_CSV_URL)
+      .then(response => { if (!response.ok) throw new Error("CSV could not be loaded"); return response.text(); })
+      .then(text => { rooms = parseCSV(text); renderRooms(); })
+      .catch(() => { grid.innerHTML = '<p class="rooms-empty">Rooms data is temporarily unavailable. Please try again later or visit the <a href="index.html">homepage</a>.</p>'; });
+    search.addEventListener("input", () => renderRooms(search.value));
+  </script>
+</body>
+</html>
