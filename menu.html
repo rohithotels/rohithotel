@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore the ROHIT HOTEL restaurant menu and indicative prices.">
+<title>Restaurant Menu | ROHIT HOTEL</title><link rel="stylesheet" href="css/style.css">
+<style>
+.menu-hero{padding:70px 7%;text-align:center;color:white;background:linear-gradient(125deg,#073e52,#126b86 65%,#35a6b8)}
+.menu-hero .eyebrow{color:#b8edf2}.menu-hero h1{font:clamp(2.5rem,5vw,4rem)/1.1 Georgia,serif;margin:10px 0}.menu-hero p{max-width:660px;margin:auto;color:#e5f6f8}
+.menu-area{max-width:1250px;margin:auto;padding:50px 6%}.menu-controls{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:25px}
+.menu-controls input{padding:12px 16px;border:1px solid #c9dfe5;border-radius:30px;font:inherit;min-width:min(100%,260px)}
+.menu-cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}.menu-cats button{border:1px solid #c9dfe5;background:white;color:#126b86;padding:9px 15px;border-radius:24px;cursor:pointer;font-weight:700}.menu-cats button.active{background:#126b86;color:white}
+.menu-section{margin:30px 0}.menu-section h2{font:2rem Georgia,serif;color:#126b86;border-bottom:2px solid #eaf5f8;padding-bottom:10px}
+.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.dish{display:flex;gap:14px;align-items:center;background:white;border:1px solid #e3eef1;border-radius:14px;padding:12px;box-shadow:0 5px 18px #123b4a0b}.dish img{width:105px;height:95px;object-fit:cover;border-radius:10px;background:#eaf5f8}.dish-info{flex:1;min-width:0}.dish h3{margin:0;color:#183342;font-size:1.05rem}.dish p{margin:5px 0;color:#637783;font-size:.88rem}.dish-price{font-weight:800;color:#126b86;white-space:nowrap}.menu-notice{margin:28px 0;padding:16px 18px;background:#fff8e8;border-left:4px solid #d89a24;border-radius:8px;color:#634b1c}
+.menu-status{text-align:center;padding:40px;color:#637783}
+@media(max-width:700px){.menu-grid{grid-template-columns:1fr}.dish img{width:90px;height:90px}.menu-area{padding:38px 5%}}
+</style>
+</head>
+<body>
+<header class="page-nav"><a class="brand" href="index.html">ROHIT HOTEL</a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="rooms.html">Rooms</a><a href="menu.html" aria-current="page">Menu</a><a href="my-location.html">Location</a><a href="index.html#booking">Book Now</a></nav></header>
+<main>
+<section class="menu-hero"><p class="eyebrow">FRESHLY PREPARED · SERVED WITH CARE</p><h1>Restaurant Menu</h1><p>Discover a selection of familiar Indian favourites, from breakfast and snacks to hearty meals and desserts.</p></section>
+<section class="menu-area">
+<div class="menu-controls"><div><p class="eyebrow">A TASTE FOR EVERY MOOD</p><h2 style="margin:0">Explore our menu</h2></div><input id="search" type="search" placeholder="Search food items…" aria-label="Search menu"></div>
+<div class="menu-cats" id="categories"></div><div id="menuContent" aria-live="polite"><div class="menu-status">Loading menu…</div></div>
+<p class="menu-notice"><strong>Important:</strong> This is a sample menu created for the website. All listed prices are illustrative estimates, not confirmed ROHIT HOTEL restaurant prices. Please verify the actual dishes, availability, portion sizes and prices with the hotel before publishing or ordering. Food photographs are representative images, not guaranteed pictures of the dishes served.</p>
+</section>
+</main>
+<footer class="site-footer"><p>© <span id="year"></span> ROHIT HOTEL · Comfort · Care · Convenience</p><p><a href="index.html">Back to homepage</a></p></footer>
+<script>
+const CSV_URL="https://rohithotels.github.io/hoteldata/master-data/menu.csv";
+const content=document.getElementById("menuContent"),cats=document.getElementById("categories"),search=document.getElementById("search");
+document.getElementById("year").textContent=new Date().getFullYear();
+function parseCSV(text){const rows=[];let row=[],cell="",q=false;for(let i=0;i<text.length;i++){const c=text[i],n=text[i+1];if(c=='"'&&q&&n=='"'){cell+='"';i++}else if(c=='"')q=!q;else if(c==','&&!q){row.push(cell);cell=""}else if((c=='\n'||c=='\r')&&!q){if(c=='\r'&&n=='\n')i++;row.push(cell);if(row.some(x=>x.trim()))rows.push(row);row=[];cell=""}else cell+=c}if(cell||row.length){row.push(cell);rows.push(row)}const h=(rows.shift()||[]).map(x=>x.trim());return rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]||"").trim()])))}
+let dishes=[],active="All";
+const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function render(){const term=search.value.toLowerCase();const filtered=dishes.filter(d=>(active==="All"||d.category===active)&&(d.item_name+" "+d.description).toLowerCase().includes(term));if(!filtered.length){content.innerHTML='<p class="menu-status">No matching food items found.</p>';return}
+const groups=[...new Set(filtered.map(d=>d.category))];content.innerHTML=groups.map(cat=>'<section class="menu-section"><h2>'+esc(cat)+'</h2><div class="menu-grid">'+filtered.filter(d=>d.category===cat).map(d=>{const url=/^https:\/\//i.test(d.image_url)?d.image_url:"";return '<article class="dish"><img src="'+url+'" alt="'+esc(d.item_name)+'" loading="lazy" onerror="this.style.display=\'none\'"><div class="dish-info"><h3>'+esc(d.item_name)+'</h3><p>'+esc(d.description)+'</p><small>'+ (d.vegetarian==="Yes"?"Vegetarian":"Non-vegetarian")+'</small></div><div class="dish-price">₹'+esc(Number(d.price_inr).toLocaleString("en-IN"))+'</div></article>'}).join("")+'</div></section>').join("")}
+function renderCats(){const list=["All",...new Set(dishes.map(d=>d.category))];cats.innerHTML=list.map(c=>'<button type="button" class="'+(c===active?"active":"")+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>').join("");cats.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{active=b.dataset.cat;renderCats();render()}))}
+fetch(CSV_URL).then(r=>{if(!r.ok)throw Error("Menu CSV unavailable");return r.text()}).then(t=>{dishes=parseCSV(t);renderCats();render()}).catch(()=>{content.innerHTML='<p class="menu-status">The menu could not be loaded right now. Please try again later.</p>'});
+search.addEventListener("input",render);
+</script>
+</body></html>
