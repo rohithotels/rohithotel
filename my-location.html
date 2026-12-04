@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="View your current location on a map"><title>My Current Location | ROHIT HOTEL</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
+.location-page{min-height:75vh;padding:55px 7%;background:#EAF5F8}.location-panel{max-width:1050px;margin:auto;background:white;padding:28px;border-radius:18px;box-shadow:0 8px 28px #073e5218}.location-panel h1{color:#126B86;font:clamp(2rem,4vw,3rem) Georgia,serif}.location-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:20px 0}.location-actions button{background:#126B86;color:#fff;border:0;border-radius:28px;padding:12px 20px;cursor:pointer;font-weight:700}.location-actions button:disabled{opacity:.6;cursor:wait}#liveMap{height:460px;width:100%;border-radius:14px;z-index:1}.location-status{padding:12px 15px;background:#EAF5F8;border-radius:10px;color:#183342;margin:14px 0}.location-note{color:#637783;font-size:.9rem}@media(max-width:600px){.location-page{padding:28px 4%}.location-panel{padding:18px}#liveMap{height:380px}}
+</style></head><body>
+<div class="location-page"><div class="location-panel"><p class="eyebrow">ROHIT HOTEL · BANARAS &amp; BHADOHI</p><h1>My Current Location</h1><p>Allow location access to see your device's current position on the map.</p><div class="location-actions"><button id="locateBtn" type="button">Show My Current Location</button><button id="retryBtn" type="button" hidden>Try Again</button></div><div id="locationStatus" class="location-status" role="status" aria-live="polite">Your location has not been requested. Select “Show My Current Location” to begin.</div><div id="liveMap" aria-label="Map showing your current location"></div><p class="location-note">Your browser will ask for permission. Location is read by your device and displayed in this page; this page does not save or send your coordinates to ROHIT HOTEL. For privacy, use a secure HTTPS website.</p><p><a class="btn" href="index.html">Back to ROHIT HOTEL</a></p></div></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>
+const map=L.map('liveMap').setView([25.3,82.9],7);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
+let marker=null,accuracyCircle=null;
+const statusBox=document.getElementById('locationStatus'),locateBtn=document.getElementById('locateBtn'),retryBtn=document.getElementById('retryBtn');
+function locateMe(){
+ if(!('geolocation' in navigator)){statusBox.textContent='Geolocation is not supported by this browser.';retryBtn.hidden=true;return;}
+ locateBtn.disabled=true;retryBtn.hidden=true;statusBox.textContent='Requesting permission and finding your location…';
+ navigator.geolocation.getCurrentPosition(position=>{
+  const lat=position.coords.latitude,lon=position.coords.longitude,accuracy=position.coords.accuracy;
+  if(marker)map.removeLayer(marker);if(accuracyCircle)map.removeLayer(accuracyCircle);
+  marker=L.marker([lat,lon]).addTo(map).bindPopup('You are here').openPopup();
+  accuracyCircle=L.circle([lat,lon],{radius:accuracy,color:'#126B86',fillColor:'#35A6B8',fillOpacity:.15}).addTo(map);
+  map.fitBounds(accuracyCircle.getBounds().pad(.2));
+  statusBox.textContent='Location found. Accuracy is approximately '+Math.round(accuracy)+' metres.';
+  locateBtn.disabled=false;retryBtn.hidden=false;
+ },error=>{
+  const messages={1:'Location permission was denied. Allow location access in your browser settings and try again.',2:'Your location is currently unavailable. Check your device location settings and try again.',3:'The location request timed out. Please try again.'};
+  statusBox.textContent=messages[error.code]||'Could not get your location. Please try again.';
+  locateBtn.disabled=false;retryBtn.hidden=false;
+ },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
+}
+locateBtn.addEventListener('click',locateMe);retryBtn.addEventListener('click',locateMe);
+</script></body></html>
