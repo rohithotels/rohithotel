@@ -13,6 +13,11 @@
 .menu-section{margin:30px 0}.menu-section h2{font:2rem Georgia,serif;color:#126b86;border-bottom:2px solid #eaf5f8;padding-bottom:10px}
 .menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.dish{display:flex;gap:14px;align-items:center;background:white;border:1px solid #e3eef1;border-radius:14px;padding:12px;box-shadow:0 5px 18px #123b4a0b}.dish img{width:105px;height:95px;object-fit:cover;border-radius:10px;background:#eaf5f8}.dish-info{flex:1;min-width:0}.dish h3{margin:0;color:#183342;font-size:1.05rem}.dish p{margin:5px 0;color:#637783;font-size:.88rem}.dish-price{font-weight:800;color:#126b86;white-space:nowrap}.menu-notice{margin:28px 0;padding:16px 18px;background:#fff8e8;border-left:4px solid #d89a24;border-radius:8px;color:#634b1c}
 .menu-status{text-align:center;padding:40px;color:#637783}
+.order-now{display:inline-block;margin-top:10px;border:0;border-radius:22px;padding:9px 15px;background:#126b86;color:#fff;font-weight:700;cursor:pointer}
+.order-modal{position:fixed;inset:0;z-index:1000;background:#082b36b8;display:none;align-items:center;justify-content:center;padding:18px}.order-modal.open{display:flex}
+.order-panel{background:#fff;width:min(100%,480px);max-height:90vh;overflow:auto;border-radius:16px;padding:24px}.order-panel h2{color:#126b86}
+.order-panel label{display:block;margin:12px 0 5px;font-weight:700}.order-panel input,.order-panel textarea{width:100%;padding:11px;border:1px solid #c9dfe5;border-radius:8px;font:inherit;box-sizing:border-box}
+.order-total{font-weight:800;color:#126b86}.order-actions{display:flex;gap:10px;margin-top:16px}.order-actions button{border:0;border-radius:22px;padding:11px 16px;font-weight:700;cursor:pointer}.send-order{background:#168a50;color:white}.cancel-order{background:#eaf5f8;color:#126b86}body.modal-open{overflow:hidden}
 @media(max-width:700px){.menu-grid{grid-template-columns:1fr}.dish img{width:90px;height:90px}.menu-area{padding:38px 5%}}
 </style>
 </head>
@@ -23,9 +28,18 @@
 <section class="menu-area">
 <div class="menu-controls"><div><p class="eyebrow">A TASTE FOR EVERY MOOD</p><h2 style="margin:0">Explore our menu</h2></div><input id="search" type="search" placeholder="Search food items…" aria-label="Search menu"></div>
 <div class="menu-cats" id="categories"></div><div id="menuContent" aria-live="polite"><div class="menu-status">Loading menu…</div></div>
-<p class="menu-notice"><strong>Important:</strong> This is a sample menu created for the website. All listed prices are illustrative estimates, not confirmed ROHIT HOTEL restaurant prices. Please verify the actual dishes, availability, portion sizes and prices with the hotel before publishing or ordering. Food photographs are representative images, not guaranteed pictures of the dishes served.</p>
+<p class="menu-notice"><strong>Order on WhatsApp:</strong> Tap Order Now on any dish to send your order to <strong>+91 8879263893</strong>.</p><p class="menu-notice"><strong>Important:</strong> This is a sample menu created for the website. All listed prices are illustrative estimates, not confirmed ROHIT HOTEL restaurant prices. Please verify the actual dishes, availability, portion sizes and prices with the hotel before publishing or ordering. Food photographs are representative images, not guaranteed pictures of the dishes served.</p>
 </section>
 </main>
+<div class="order-modal" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="orderTitle"><form class="order-panel" id="orderForm">
+<h2 id="orderTitle">Place your food order</h2><p id="selectedItem"></p>
+<label for="customerName">Customer Name</label><input id="customerName" required autocomplete="name">
+<label for="customerAddress">Full Address</label><textarea id="customerAddress" rows="2" required autocomplete="street-address"></textarea>
+<label for="customerMobile">Mobile Number</label><input id="customerMobile" type="tel" required inputmode="tel" pattern="[0-9+() -]{8,16}" autocomplete="tel">
+<label for="orderQuantity">Quantity</label><input id="orderQuantity" type="number" min="1" max="99" value="1" required>
+<p class="order-total" id="orderTotal">Total: ₹0</p>
+<div class="order-actions"><button class="send-order" type="submit">Continue to WhatsApp</button><button class="cancel-order" id="closeOrder" type="button">Cancel</button></div>
+<small>WhatsApp opens with your details. Press Send in WhatsApp to submit your order.</small></form></div>
 <footer class="site-footer"><p>© <span id="year"></span> ROHIT HOTEL · Comfort · Care · Convenience</p><p><a href="index.html">Back to homepage</a></p></footer>
 <script>
 // Menu data is maintained in the separate hoteldata repository.
@@ -36,7 +50,7 @@ function parseCSV(text){const rows=[];let row=[],cell="",q=false;for(let i=0;i<t
 let dishes=[],active="All";
 const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function render(){const term=search.value.toLowerCase();const filtered=dishes.filter(d=>(active==="All"||d.category===active)&&(d.item_name+" "+d.description).toLowerCase().includes(term));if(!filtered.length){content.innerHTML='<p class="menu-status">No matching food items found.</p>';return}
-const groups=[...new Set(filtered.map(d=>d.category))];content.innerHTML=groups.map(cat=>'<section class="menu-section"><h2>'+esc(cat)+'</h2><div class="menu-grid">'+filtered.filter(d=>d.category===cat).map(d=>{const url=/^https:\/\//i.test(d.image_url)?d.image_url:"";return '<article class="dish"><img src="'+url+'" alt="'+esc(d.item_name)+'" loading="lazy" onerror="this.style.display=\'none\'"><div class="dish-info"><h3>'+esc(d.item_name)+'</h3><p>'+esc(d.description)+'</p><small>'+ (d.vegetarian==="Yes"?"Vegetarian":"Non-vegetarian")+'</small></div><div class="dish-price">₹'+esc(Number(d.price_inr).toLocaleString("en-IN"))+'</div></article>'}).join("")+'</div></section>').join("")}
+const groups=[...new Set(filtered.map(d=>d.category))];content.innerHTML=groups.map(cat=>'<section class="menu-section"><h2>'+esc(cat)+'</h2><div class="menu-grid">'+filtered.filter(d=>d.category===cat).map(d=>{const url=/^https:\/\//i.test(d.image_url)?d.image_url:"";return '<article class="dish"><img src="'+url+'" alt="'+esc(d.item_name)+'" loading="lazy" onerror="this.style.display=\'none\'"><div class="dish-info"><h3>'+esc(d.item_name)+'</h3><p>'+esc(d.description)+'</p><small>'+ (d.vegetarian==="Yes"?"Vegetarian":"Non-vegetarian")+'</small><br><button class="order-now" type="button" data-item="'+esc(d.item_name)+'" data-price="'+(Number(d.price_inr)||0)+'">Order Now</button></div><div class="dish-price">₹'+esc(Number(d.price_inr).toLocaleString("en-IN"))+'</div></article>'}).join("")+'</div></section>').join("")}
 function renderCats(){const list=["All",...new Set(dishes.map(d=>d.category))];cats.innerHTML=list.map(c=>'<button type="button" class="'+(c===active?"active":"")+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>').join("");cats.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{active=b.dataset.cat;renderCats();render()}))}
 fetch(CSV_URL,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Menu CSV unavailable");return r.text()}).then(t=>{
   dishes=parseCSV(t);
@@ -48,5 +62,16 @@ fetch(CSV_URL,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Menu CSV unavai
   content.innerHTML='<p class="menu-status">The restaurant menu is temporarily unavailable. Please try again later.</p>';
 });
 search.addEventListener("input",render);
+
+const orderModal=document.getElementById("orderModal"),orderForm=document.getElementById("orderForm"),quantityInput=document.getElementById("orderQuantity"),totalLabel=document.getElementById("orderTotal");
+let selectedFood="",selectedPrice=0;
+function updateOrderTotal(){const qty=Math.max(1,Math.min(99,Number(quantityInput.value)||1));quantityInput.value=qty;totalLabel.textContent="Total: ₹"+(selectedPrice*qty).toLocaleString("en-IN");}
+content.addEventListener("click",e=>{const b=e.target.closest(".order-now");if(!b)return;selectedFood=b.dataset.item;selectedPrice=Number(b.dataset.price)||0;document.getElementById("selectedItem").textContent=selectedFood+" · ₹"+selectedPrice.toLocaleString("en-IN")+" each";quantityInput.value=1;updateOrderTotal();orderModal.classList.add("open");document.body.classList.add("modal-open");document.getElementById("customerName").focus();});
+quantityInput.addEventListener("input",updateOrderTotal);
+function closeOrder(){orderModal.classList.remove("open");document.body.classList.remove("modal-open");}
+document.getElementById("closeOrder").addEventListener("click",closeOrder);
+orderModal.addEventListener("click",e=>{if(e.target===orderModal)closeOrder();});
+orderForm.addEventListener("submit",e=>{e.preventDefault();if(!orderForm.reportValidity())return;const name=document.getElementById("customerName").value.trim(),address=document.getElementById("customerAddress").value.trim(),mobile=document.getElementById("customerMobile").value.trim(),quantity=Number(quantityInput.value)||1,total=selectedPrice*quantity;const message=["ROHIT HOTEL - FOOD ORDER","Customer Name: "+name,"Full Address: "+address,"Mobile Number: "+mobile,"Food Item Name: "+selectedFood,"Quantity: "+quantity,"Unit Price: ₹"+selectedPrice.toLocaleString("en-IN"),"Total Price: ₹"+total.toLocaleString("en-IN")].join("\\n");window.open("https://wa.me/918879263893?text="+encodeURIComponent(message),"_blank","noopener");closeOrder();});
+
 </script>
 </body></html>
