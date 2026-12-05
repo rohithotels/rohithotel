@@ -19,7 +19,8 @@
     .room-meta{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid #e7eff1;padding-top:14px}
     .room-price{font-size:1.3rem;font-weight:800;color:#126B86}.room-price small{font-size:.75rem;font-weight:500;color:#637783}
     .room-cta{display:inline-block;background:#126B86;color:#fff;padding:9px 16px;border-radius:25px;font-size:.9rem;font-weight:700}
-    .data-note{margin:25px 0 0;padding:16px 18px;background:#fff8e8;border-left:4px solid #d89a24;border-radius:8px;color:#634b1c}\n    .booking-modal{display:none;position:fixed;inset:0;background:#062c3acc;z-index:20;align-items:center;justify-content:center;padding:18px}.booking-modal.open{display:flex}.booking-panel{background:#fff;border-radius:18px;padding:26px;width:min(100%,560px);max-height:90vh;overflow:auto;box-shadow:0 20px 60px #001b2a55}.booking-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.booking-head h2{margin:0;color:#126B86}.booking-close{border:0;background:#eaf5f8;border-radius:50%;width:38px;height:38px;font-size:1.3rem;cursor:pointer}.booking-form{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:18px}.booking-form label{display:grid;gap:6px;font-weight:600;color:#385563;font-size:.9rem}.booking-form input,.booking-form select{width:100%;padding:11px;border:1px solid #c9dfe5;border-radius:9px;font:inherit}.booking-form .wide{grid-column:1/-1}.booking-total{background:#eaf5f8;padding:13px;border-radius:10px;color:#126B86;font-weight:800}.booking-submit{grid-column:1/-1;border:0;border-radius:30px;background:#126B86;color:white;padding:13px;font:700 1rem Arial;cursor:pointer}.booking-help{font-size:.83rem;color:#637783;margin:10px 0 0}@media(max-width:480px){.booking-form{grid-template-columns:1fr}.booking-form .wide{grid-column:auto}}
+    .data-note{margin:25px 0 0;padding:16px 18px;background:#fff8e8;border-left:4px solid #d89a24;border-radius:8px;color:#634b1c}
+    .booking-modal{display:none;position:fixed;inset:0;background:#062c3acc;z-index:20;align-items:center;justify-content:center;padding:18px}.booking-modal.open{display:flex}.booking-panel{background:#fff;border-radius:18px;padding:26px;width:min(100%,560px);max-height:90vh;overflow:auto;box-shadow:0 20px 60px #001b2a55}.booking-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.booking-head h2{margin:0;color:#126B86}.booking-close{border:0;background:#eaf5f8;border-radius:50%;width:38px;height:38px;font-size:1.3rem;cursor:pointer}.booking-form{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:18px}.booking-form label{display:grid;gap:6px;font-weight:600;color:#385563;font-size:.9rem}.booking-form input,.booking-form select{width:100%;padding:11px;border:1px solid #c9dfe5;border-radius:9px;font:inherit}.booking-form .wide{grid-column:1/-1}.booking-total{background:#eaf5f8;padding:13px;border-radius:10px;color:#126B86;font-weight:800}.booking-submit{grid-column:1/-1;border:0;border-radius:30px;background:#126B86;color:white;padding:13px;font:700 1rem Arial;cursor:pointer}.booking-help{font-size:.83rem;color:#637783;margin:10px 0 0}@media(max-width:480px){.booking-form{grid-template-columns:1fr}.booking-form .wide{grid-column:auto}}
     .load-state{text-align:center;padding:45px;color:#637783}.rooms-empty{grid-column:1/-1;text-align:center;padding:40px;color:#637783}
     .page-nav{display:flex;justify-content:space-between;align-items:center;padding:16px 7%;background:#fff;box-shadow:0 3px 16px #0001;position:sticky;top:0;z-index:5}
     .page-nav .brand{font-size:1.2rem;font-weight:800;letter-spacing:.07em;color:#126B86}.page-nav nav{display:flex;gap:22px;align-items:center}.page-nav nav a{font-weight:600}.page-nav nav a:hover{color:#35A6B8}
@@ -52,7 +53,8 @@
       <p class="data-note"><strong>Rate notice:</strong> These are sample / unverified rates for website setup. The total shown is an estimate based on nights × listed rate. Confirm actual prices and availability with the hotel. Booking requests are sent through WhatsApp; rooms are not reserved automatically.</p>
     </section>
   </main>
-  <section class="booking-modal" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingTitle"><div class="booking-panel"><div class="booking-head"><h2 id="bookingTitle">Book your room</h2><button class="booking-close" type="button" id="closeBooking" aria-label="Close booking form">×</button></div><form class="booking-form" id="bookingForm"><label>Customer Name<input name="customerName" required autocomplete="name" placeholder="Your full name"></label><label>Mobile Number<input name="mobile" required type="tel" inputmode="tel" pattern="[0-9+() -]{7,18}" placeholder="Your contact number"></label><label class="wide">Room Type<select name="roomType" id="bookingRoom" required></select></label><label>Check-in Date<input name="checkin" id="checkin" type="date" required></label><label>Check-out Date<input name="checkout" id="checkout" type="date" required></label><label class="wide">Number of Guests<input name="guests" id="bookingGuests" type="number" min="1" max="20" value="1" required></label><div class="booking-total wide" id="bookingTotal">Estimated Total: ₹0</div><button class="booking-submit" type="submit">Continue to WhatsApp</button></form><p class="booking-help">WhatsApp will open with your booking details ready to send to ROHIT HOTEL. Please press Send in WhatsApp to submit your request.</p></div></section>\n  <footer class="site-footer"><p>© <span id="year"></span> ROHIT HOTEL · Comfort · Care · Convenience</p><p><a href="index.html">Back to homepage</a></p></footer>
+  <section class="booking-modal" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingTitle"><div class="booking-panel"><div class="booking-head"><h2 id="bookingTitle">Book your room</h2><button class="booking-close" type="button" id="closeBooking" aria-label="Close booking form">×</button></div><form class="booking-form" id="bookingForm"><label>Customer Name<input name="customerName" required autocomplete="name" placeholder="Your full name"></label><label>Mobile Number<input name="mobile" required type="tel" inputmode="tel" pattern="[0-9+() -]{7,18}" placeholder="Your contact number"></label><label class="wide">Room Type<select name="roomType" id="bookingRoom" required></select></label><label>Check-in Date<input name="checkin" id="checkin" type="date" required></label><label>Check-out Date<input name="checkout" id="checkout" type="date" required></label><label class="wide">Number of Guests<input name="guests" id="bookingGuests" type="number" min="1" max="20" value="1" required></label><div class="booking-total wide" id="bookingTotal">Estimated Total: ₹0</div><button class="booking-submit" type="submit">Continue to WhatsApp</button></form><p class="booking-help">WhatsApp will open with your booking details ready to send to ROHIT HOTEL. Please press Send in WhatsApp to submit your request.</p></div></section>
+  <footer class="site-footer"><p>© <span id="year"></span> ROHIT HOTEL · Comfort · Care · Convenience</p><p><a href="index.html">Back to homepage</a></p></footer>
   <script>
     const ROOMS_CSV_URL = "https://rohithotels.github.io/hoteldata/master-data/rooms.csv";
     const WHATSAPP_NUMBER = "918879263893";
@@ -76,8 +78,8 @@
         if (ch === '"' && quoted && next === '"') { cell += '"'; i++; }
         else if (ch === '"') quoted = !quoted;
         else if (ch === ',' && !quoted) { row.push(cell); cell = ""; }
-        else if ((ch === "\\n" || ch === "\\r") && !quoted) {
-          if (ch === "\\r" && next === "\\n") i++;
+        else if ((ch === "\n" || ch === "\r") && !quoted) {
+          if (ch === "\r" && next === "\n") i++;
           row.push(cell); if (row.some(v => v.trim())) rows.push(row);
           row = []; cell = "";
         } else cell += ch;
@@ -96,7 +98,6 @@
     }
     function updateTotal() {
       const nights = nightsForDates();
-      const guests = Math.max(1, Number(guestsInput.value) || 1);
       const rate = selectedRoom ? Number(selectedRoom.price_inr_per_night) : 0;
       const total = nights * rate;
       totalOutput.textContent = "Estimated Total: " + (Number.isFinite(total) ? "₹" + total.toLocaleString("en-IN") : "To be confirmed") + (nights ? " (" + nights + " night" + (nights > 1 ? "s" : "") + " × room rate)" : " — choose valid dates");
@@ -118,7 +119,7 @@
       grid.innerHTML = matches.map(room => {
         const price = Number(room.price_inr_per_night);
         const safeName = escapeHTML(room.room_name), safeDesc = escapeHTML(room.description);
-        const image = /^https:\\/\\//i.test(room.image_url) ? escapeHTML(room.image_url) : "";
+        const image = /^https:\/\//i.test(room.image_url) ? escapeHTML(room.image_url) : "";
         return '<article class="room-card">' +
           '<img src="' + image + '" alt="' + safeName + ' room interior" loading="lazy" onerror="this.style.display=\'none\'">' +
           '<div class="room-info"><h2>' + safeName + '</h2><p>' + safeDesc + '</p>' +
@@ -150,7 +151,7 @@
         "Check-out Date: " + data.get("checkout"),
         "Number of Guests: " + data.get("guests"),
         "Total Price: ₹" + total.toLocaleString("en-IN") + " (" + nights + " night(s); sample rate ₹" + rate.toLocaleString("en-IN") + "/night - confirm with hotel)"
-      ].join("\\n");
+      ].join("\n");
       window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message), "_blank", "noopener");
       modal.classList.remove("open");
     });
@@ -159,8 +160,7 @@
       .then(text => {
         rooms = parseCSV(text);
         if (!rooms.length || rooms.some(r => !r.room_name || !r.image_url)) throw new Error("Room data is incomplete");
-        const imageUrls = rooms.map(r => r.image_url);
-        if (new Set(imageUrls).size !== imageUrls.length) console.warn("Some room photos are reused; each room should have a unique image URL.");
+        if (new Set(rooms.map(r => r.image_url)).size !== rooms.length) console.warn("Some room photos are reused.");
         renderRooms();
       })
       .catch(() => { grid.innerHTML = '<p class="rooms-empty">Rooms data is temporarily unavailable. Please try again later or visit the <a href="index.html">homepage</a>.</p>'; });
