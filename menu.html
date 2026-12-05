@@ -28,7 +28,8 @@
 </main>
 <footer class="site-footer"><p>© <span id="year"></span> ROHIT HOTEL · Comfort · Care · Convenience</p><p><a href="index.html">Back to homepage</a></p></footer>
 <script>
-const CSV_URL="https://rohithotels.github.io/hoteldata/master-data/menu.csv";
+// Menu data is maintained in the separate hoteldata repository.
+const CSV_URL="https://raw.githubusercontent.com/rohithotels/hoteldata/main/master-data/menu.csv";
 const content=document.getElementById("menuContent"),cats=document.getElementById("categories"),search=document.getElementById("search");
 document.getElementById("year").textContent=new Date().getFullYear();
 function parseCSV(text){const rows=[];let row=[],cell="",q=false;for(let i=0;i<text.length;i++){const c=text[i],n=text[i+1];if(c=='"'&&q&&n=='"'){cell+='"';i++}else if(c=='"')q=!q;else if(c==','&&!q){row.push(cell);cell=""}else if((c=='\n'||c=='\r')&&!q){if(c=='\r'&&n=='\n')i++;row.push(cell);if(row.some(x=>x.trim()))rows.push(row);row=[];cell=""}else cell+=c}if(cell||row.length){row.push(cell);rows.push(row)}const h=(rows.shift()||[]).map(x=>x.trim());return rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]||"").trim()])))}
@@ -37,7 +38,15 @@ const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 function render(){const term=search.value.toLowerCase();const filtered=dishes.filter(d=>(active==="All"||d.category===active)&&(d.item_name+" "+d.description).toLowerCase().includes(term));if(!filtered.length){content.innerHTML='<p class="menu-status">No matching food items found.</p>';return}
 const groups=[...new Set(filtered.map(d=>d.category))];content.innerHTML=groups.map(cat=>'<section class="menu-section"><h2>'+esc(cat)+'</h2><div class="menu-grid">'+filtered.filter(d=>d.category===cat).map(d=>{const url=/^https:\/\//i.test(d.image_url)?d.image_url:"";return '<article class="dish"><img src="'+url+'" alt="'+esc(d.item_name)+'" loading="lazy" onerror="this.style.display=\'none\'"><div class="dish-info"><h3>'+esc(d.item_name)+'</h3><p>'+esc(d.description)+'</p><small>'+ (d.vegetarian==="Yes"?"Vegetarian":"Non-vegetarian")+'</small></div><div class="dish-price">₹'+esc(Number(d.price_inr).toLocaleString("en-IN"))+'</div></article>'}).join("")+'</div></section>').join("")}
 function renderCats(){const list=["All",...new Set(dishes.map(d=>d.category))];cats.innerHTML=list.map(c=>'<button type="button" class="'+(c===active?"active":"")+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>').join("");cats.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{active=b.dataset.cat;renderCats();render()}))}
-fetch(CSV_URL).then(r=>{if(!r.ok)throw Error("Menu CSV unavailable");return r.text()}).then(t=>{dishes=parseCSV(t);renderCats();render()}).catch(()=>{content.innerHTML='<p class="menu-status">The menu could not be loaded right now. Please try again later.</p>'});
+fetch(CSV_URL,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Menu CSV unavailable");return r.text()}).then(t=>{
+  dishes=parseCSV(t);
+  const required=["category","item_name","description","price_inr","vegetarian","image_url"];
+  if(!dishes.length||required.some(k=>!(k in dishes[0])))throw Error("Menu CSV has missing columns");
+  renderCats();render();
+}).catch(err=>{
+  console.error("Could not load restaurant menu CSV:",err);
+  content.innerHTML='<p class="menu-status">The restaurant menu is temporarily unavailable. Please try again later.</p>';
+});
 search.addEventListener("input",render);
 </script>
 </body></html>
