@@ -8,7 +8,7 @@
 .menu-hero{padding:70px 7%;text-align:center;color:white;background:linear-gradient(125deg,#073e52,#126b86 65%,#35a6b8)}
 .menu-hero .eyebrow{color:#b8edf2}.menu-hero h1{font:clamp(2.5rem,5vw,4rem)/1.1 Georgia,serif;margin:10px 0}.menu-hero p{max-width:660px;margin:auto;color:#e5f6f8}
 .menu-area{max-width:1250px;margin:auto;padding:50px 6%}.menu-controls{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:25px}
-.menu-controls input{padding:12px 16px;border:1px solid #c9dfe5;border-radius:30px;font:inherit;min-width:min(100%,260px)}
+.language-switch{display:flex;border:1px solid #c9dfe5;border-radius:24px;overflow:hidden}.language-switch button{border:0;padding:10px 15px;background:#fff;color:#126b86;font-weight:700;cursor:pointer}.language-switch button.active{background:#126b86;color:#fff}.menu-controls input{padding:12px 16px;border:1px solid #c9dfe5;border-radius:30px;font:inherit;min-width:min(100%,260px)}
 .menu-cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}.menu-cats button{border:1px solid #c9dfe5;background:white;color:#126b86;padding:9px 15px;border-radius:24px;cursor:pointer;font-weight:700}.menu-cats button.active{background:#126b86;color:white}
 .menu-section{margin:30px 0}.menu-section h2{font:2rem Georgia,serif;color:#126b86;border-bottom:2px solid #eaf5f8;padding-bottom:10px}
 .menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.dish{display:flex;gap:14px;align-items:center;background:white;border:1px solid #e3eef1;border-radius:14px;padding:12px;box-shadow:0 5px 18px #123b4a0b}.dish img{width:105px;height:95px;object-fit:cover;border-radius:10px;background:#eaf5f8}.dish-info{flex:1;min-width:0}.dish h3{margin:0;color:#183342;font-size:1.05rem}.dish p{margin:5px 0;color:#637783;font-size:.88rem}.dish-price{font-weight:800;color:#126b86;white-space:nowrap}.menu-notice{margin:28px 0;padding:16px 18px;background:#fff8e8;border-left:4px solid #d89a24;border-radius:8px;color:#634b1c}
@@ -24,19 +24,19 @@
 <body>
 <header class="page-nav"><a class="brand" href="index.html">ROHIT HOTEL</a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="rooms.html">Rooms</a><a href="menu.html" aria-current="page">Menu</a><a href="my-location.html">Location</a><a href="index.html#booking">Book Now</a></nav></header>
 <main>
-<section class="menu-hero"><p class="eyebrow">FRESHLY PREPARED · SERVED WITH CARE</p><h1>Restaurant Menu</h1><p>Discover a selection of familiar Indian favourites, from breakfast and snacks to hearty meals and desserts.</p></section>
+<section class="menu-hero"><p class="eyebrow">FRESHLY PREPARED · SERVED WITH CARE</p><h1 id="heroTitle">Restaurant Menu</h1><p id="heroDescription">Discover a selection of familiar Indian favourites, from breakfast and snacks to hearty meals and desserts.</p></section>
 <section class="menu-area">
-<div class="menu-controls"><div><p class="eyebrow">A TASTE FOR EVERY MOOD</p><h2 style="margin:0">Explore our menu</h2></div><input id="search" type="search" placeholder="Search food items…" aria-label="Search menu"><button class="cart-trigger" id="openCart" type="button">🛒 Cart <span id="cartCount">0</span></button></div>
+<div class="menu-controls"><div><p class="eyebrow">A TASTE FOR EVERY MOOD</p><h2 id="exploreTitle" style="margin:0">Explore our menu</h2></div><div class="language-switch"><button type="button" id="englishBtn" class="active">English</button><button type="button" id="hindiBtn">हिन्दी</button></div><input id="search" type="search" placeholder="Search food items…" aria-label="Search menu"><button class="cart-trigger" id="openCart" type="button">🛒 <span id="cartButtonLabel">Cart</span> <span id="cartCount">0</span></button></div>
 <div class="menu-cats" id="categories"></div><div id="menuContent" aria-live="polite"><div class="menu-status">Loading menu…</div></div>
 <p class="menu-notice"><strong>Order on WhatsApp:</strong> Tap Order Now on any dish to send your order to <strong>+91 8879263893</strong>.</p><p class="menu-notice"><strong>Important:</strong> This is a sample menu created for the website. All listed prices are illustrative estimates, not confirmed ROHIT HOTEL restaurant prices. Please verify the actual dishes, availability, portion sizes and prices with the hotel before publishing or ordering. Food photographs are representative images, not guaranteed pictures of the dishes served.</p>
 </section>
 </main>
 <div class="cart-modal" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
 <div class="cart-panel"><h2 id="cartTitle">Your food cart</h2><div id="cartItems"></div><p class="cart-total" id="cartTotal">Total: ₹0</p>
-<form class="cart-checkout" id="checkoutForm"><h3>Delivery details</h3>
-<label for="customerName">Customer Name</label><input id="customerName" required autocomplete="name">
-<label for="customerAddress">Delivery Address</label><textarea id="customerAddress" rows="2" required autocomplete="street-address"></textarea>
-<label for="customerMobile">Mobile Number</label><input id="customerMobile" type="tel" required inputmode="tel" pattern="[0-9+() -]{8,16}" autocomplete="tel">
+<form class="cart-checkout" id="checkoutForm"><h3 id="deliveryTitle">Delivery details</h3>
+<label for="customerName" id="nameLabel">Customer Name</label><input id="customerName" required autocomplete="name">
+<label for="customerAddress" id="addressLabel">Delivery Address</label><textarea id="customerAddress" rows="2" required autocomplete="street-address"></textarea>
+<label for="customerMobile" id="mobileLabel">Mobile Number</label><input id="customerMobile" type="tel" required inputmode="tel" pattern="[0-9+() -]{8,16}" autocomplete="tel">
 <div class="cart-actions"><button class="checkout-send" type="submit">Send Order on WhatsApp</button><button class="cart-close" id="closeCart" type="button">Continue Shopping</button></div>
 <small>WhatsApp opens with your complete cart and details. Press Send in WhatsApp to submit your order.</small></form></div></div>
 <footer class="site-footer"><p>© <span id="year"></span> ROHIT HOTEL · Comfort · Care · Convenience</p><p><a href="index.html">Back to homepage</a></p></footer>
@@ -61,10 +61,49 @@ const hindiAliases={
 };
 const normalizeSearch=value=>String(value||"").toLocaleLowerCase("hi").normalize("NFC").replace(/[़॒॑]/g,"").replace(/\\s+/g," ").trim();
 function matchesSearch(d,query){if(!query)return true;const aliases=hindiAliases[d.item_name]||[];const searchable=[d.item_name,d.description,...aliases].map(normalizeSearch);return searchable.some(value=>value.includes(query))||query.split(" ").every(part=>searchable.some(value=>value.includes(part)));}
+
+let language="en";
+const hindiItems={
+"Poha":["पोहा","मसालों और मूंगफली के साथ चपटा चावल"],"Idli Sambar":["इडली सांभर","सांभर के साथ भाप में पकी इडली"],"Masala Dosa":["मसाला डोसा","आलू मसाले से भरा कुरकुरा डोसा"],"Aloo Paratha":["आलू पराठा","दही के साथ आलू भरा पराठा"],"Upma":["उपमा","मसालों से बना सूजी का नाश्ता"],
+"Vegetable Pakora":["वेज पकौड़ा","मसालेदार सब्जियों के पकौड़े"],"Paneer Tikka":["पनीर टिक्का","मसालों में मेरिनेट किया ग्रिल्ड पनीर"],"Samosa":["समोसा","मसालेदार आलू से भरी कुरकुरी पेस्ट्री"],"Onion Pakora":["प्याज पकौड़ा","कुरकुरे प्याज के पकौड़े"],"Veg Hara Bhara Kebab":["हरा भरा कबाब","पालक और सब्जियों के कबाब"],
+"Paneer Butter Masala":["पनीर बटर मसाला","मलाईदार टमाटर ग्रेवी में पनीर"],"Kadai Paneer":["कड़ाई पनीर","शिमला मिर्च और मसालों के साथ पनीर"],"Shahi Paneer":["शाही पनीर","मलाईदार ग्रेवी में पनीर"],"Mix Veg":["मिक्स वेज","मसालों में पकी मौसमी सब्जियां"],"Dal Fry":["दाल फ्राई","मसालों के तड़के वाली पीली दाल"],"Dal Makhani":["दाल मखनी","मक्खन और क्रीम वाली दाल"],"Butter Chicken":["बटर चिकन","मलाईदार टमाटर ग्रेवी में चिकन"],"Chicken Curry":["चिकन करी","पारंपरिक मसालेदार चिकन करी"],
+"Steamed Rice":["सादे चावल","उबले हुए चावल"],"Jeera Rice":["जीरा राइस","जीरे के तड़के वाले चावल"],"Veg Biryani":["वेज बिरयानी","सब्जियों के साथ बासमती चावल"],"Chicken Biryani":["चिकन बिरयानी","चिकन के साथ मसालेदार चावल"],
+"Tandoori Roti":["तंदूरी रोटी","तंदूर में बनी गेहूं की रोटी"],"Butter Roti":["बटर रोटी","मक्खन लगी गेहूं की रोटी"],"Butter Naan":["बटर नान","मक्खन लगी मुलायम नान"],"Garlic Naan":["गार्लिक नान","लहसुन वाली नान"],
+"Masala Chai":["मसाला चाय","भारतीय मसालों वाली दूध की चाय"],"Fresh Lime Soda":["नींबू सोडा","ताजे नींबू और सोडा का पेय"],"Cold Coffee":["कोल्ड कॉफी","ठंडी कॉफी और दूध"],
+"Gulab Jamun":["गुलाब जामुन","चाशनी में डूबे मुलायम गुलाब जामुन"],"Ice Cream":["आइसक्रीम","दो स्कूप आइसक्रीम"],"Chole Bhature":["छोले भटूरे","मसालेदार छोले और फूले भटूरे"],"Puri Sabzi":["पूरी सब्जी","आलू की सब्जी के साथ पूरी"],"Paneer Paratha":["पनीर पराठा","मसालेदार पनीर से भरा पराठा"],
+"Crispy Corn":["क्रिस्पी कॉर्न","मसालों के साथ कुरकुरा कॉर्न"],"Chilli Paneer":["चिली पनीर","सॉस और शिमला मिर्च में पनीर"],"Chicken Tikka":["चिकन टिक्का","मसालों में मेरिनेट ग्रिल्ड चिकन"],"Palak Paneer":["पालक पनीर","पालक की ग्रेवी में पनीर"],"Chole Masala":["छोले मसाला","मसालेदार ग्रेवी में छोले"],"Malai Kofta":["मलाई कोफ्ता","मलाईदार ग्रेवी में कोफ्ते"],"Egg Curry":["अंडा करी","मसालेदार ग्रेवी में उबले अंडे"],"Mutton Curry":["मटन करी","धीमी आंच पर पका मटन"],
+"Peas Pulao":["मटर पुलाव","मटर के साथ बासमती चावल"],"Egg Biryani":["एग बिरयानी","अंडे के साथ मसालेदार चावल"],"Plain Naan":["सादा नान","तंदूर में बनी मुलायम नान"],"Lachha Paratha":["लच्छा पराठा","परतदार गेहूं का पराठा"],"Rasgulla":["रसगुल्ला","हल्की चाशनी में छेने के गोले"],"Kesar Kulfi":["केसर कुल्फी","केसर के स्वाद वाली कुल्फी"],"Gajar Ka Halwa":["गाजर का हलवा","दूध और मेवों वाला गाजर हलवा"],"Jalebi":["जलेबी","चाशनी में डूबी कुरकुरी जलेबी"],"Moong Dal Halwa":["मूंग दाल हलवा","घी में बना मूंग दाल हलवा"],"Kheer":["खीर","इलायची वाली चावल की खीर"],"Rasmalai":["रसमलाई","केसर वाले दूध में छेने की मिठाई"],"Mango Lassi":["मैंगो लस्सी","आम और दही का ठंडा पेय"],"Potato Lassi":["पोटैटो लस्सी","मेन्यू में दिए नाम के अनुसार ठंडा पेय"],"Pizza":["पिज्जा","चीज़ और स्वादिष्ट टॉपिंग वाला पिज्जा"]
+};
+const hindiCategories={"All":"सभी","Breakfast":"नाश्ता","Starters":"स्टार्टर","Main Course":"मुख्य भोजन","Rice & Biryani":"चावल और बिरयानी","Breads":"रोटी और नान","Beverages":"पेय पदार्थ","Desserts":"मिठाइयाँ"};
+function displayName(d){return language==="hi"?(hindiItems[d.item_name]?.[0]||d.item_name):d.item_name;}
+function displayDescription(d){return language==="hi"?(hindiItems[d.item_name]?.[1]||d.description):d.description;}
+function categoryName(c){return language==="hi"?(hindiCategories[c]||c):c;}
+function setLanguage(next){
+ language=next;document.documentElement.lang=language;
+ document.getElementById("englishBtn").classList.toggle("active",language==="en");
+ document.getElementById("hindiBtn").classList.toggle("active",language==="hi");
+ document.getElementById("heroTitle").textContent=language==="hi"?"रेस्टोरेंट मेन्यू":"Restaurant Menu";
+ document.getElementById("heroDescription").textContent=language==="hi"?"नाश्ते, स्नैक्स, स्वादिष्ट भोजन और मिठाइयों के विकल्प देखें।":"Discover a selection of familiar Indian favourites, from breakfast and snacks to hearty meals and desserts.";
+ document.getElementById("exploreTitle").textContent=language==="hi"?"मेन्यू देखें":"Explore our menu";
+ search.placeholder=language==="hi"?"खाने का नाम खोजें…":"Search food items…";
+ search.setAttribute("aria-label",language==="hi"?"खाने का नाम खोजें":"Search menu");
+ document.getElementById("cartButtonLabel").textContent=language==="hi"?"कार्ट":"Cart";
+ document.getElementById("cartTitle").textContent=language==="hi"?"आपकी फूड कार्ट":"Your food cart";
+ document.getElementById("deliveryTitle").textContent=language==="hi"?"डिलीवरी की जानकारी":"Delivery details";
+ document.getElementById("nameLabel").textContent=language==="hi"?"ग्राहक का नाम":"Customer Name";
+ document.getElementById("addressLabel").textContent=language==="hi"?"डिलीवरी का पता":"Delivery Address";
+ document.getElementById("mobileLabel").textContent=language==="hi"?"मोबाइल नंबर":"Mobile Number";
+ document.querySelector(".checkout-send").textContent=language==="hi"?"व्हाट्सऐप पर ऑर्डर भेजें":"Send Order on WhatsApp";
+ document.getElementById("closeCart").textContent=language==="hi"?"मेन्यू पर वापस जाएं":"Continue Shopping";
+ renderCats();render();if(cartModal.classList.contains("open"))renderCart();
+}
+document.getElementById("englishBtn").addEventListener("click",()=>setLanguage("en"));
+document.getElementById("hindiBtn").addEventListener("click",()=>setLanguage("hi"));
+
 const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function render(){const term=normalizeSearch(search.value);const filtered=dishes.filter(d=>(active==="All"||d.category===active)&&matchesSearch(d,term));if(!filtered.length){content.innerHTML='<p class="menu-status">No matching food items found.</p>';return}
-const groups=[...new Set(filtered.map(d=>d.category))];content.innerHTML=groups.map(cat=>'<section class="menu-section"><h2>'+esc(cat)+'</h2><div class="menu-grid">'+filtered.filter(d=>d.category===cat).map(d=>{const url=/^https:\/\//i.test(d.image_url)?d.image_url:"";return '<article class="dish"><img src="'+url+'" alt="'+esc(d.item_name)+'" loading="lazy" onerror="this.style.display=\'none\'"><div class="dish-info"><h3>'+esc(d.item_name)+'</h3><p>'+esc(d.description)+'</p><small>'+ (d.vegetarian==="Yes"?"Vegetarian":"Non-vegetarian")+'</small><br><button class="order-now" type="button" data-item="'+esc(d.item_name)+'" data-price="'+(Number(d.price_inr)||0)+'">Add to Cart</button></div><div class="dish-price">₹'+esc(Number(d.price_inr).toLocaleString("en-IN"))+'</div></article>'}).join("")+'</div></section>').join("")}
-function renderCats(){const list=["All",...new Set(dishes.map(d=>d.category))];cats.innerHTML=list.map(c=>'<button type="button" class="'+(c===active?"active":"")+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>').join("");cats.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{active=b.dataset.cat;renderCats();render()}))}
+const groups=[...new Set(filtered.map(d=>d.category))];content.innerHTML=groups.map(cat=>'<section class="menu-section"><h2>'+esc(categoryName(cat))+'</h2><div class="menu-grid">'+filtered.filter(d=>d.category===cat).map(d=>{const url=/^https:\/\//i.test(d.image_url)?d.image_url:"";return '<article class="dish"><img src="'+url+'" alt="'+esc(displayName(d))+'" loading="lazy" onerror="this.style.display=\'none\'"><div class="dish-info"><h3>'+esc(d.item_name)+'</h3><p>'+esc(displayDescription(d))+'</p><small>'+ (d.vegetarian==="Yes"?"Vegetarian":"Non-vegetarian")+'</small><br><button class="order-now" type="button" data-item="'+esc(d.item_name)+'" data-price="'+(Number(d.price_inr)||0)+'">Add to Cart</button></div><div class="dish-price">₹'+esc(Number(d.price_inr).toLocaleString("en-IN"))+'</div></article>'}).join("")+'</div></section>').join("")}
+function renderCats(){const list=["All",...new Set(dishes.map(d=>d.category))];cats.innerHTML=list.map(c=>'<button type="button" class="'+(c===active?"active":"")+'" data-cat="'+esc(categoryName(c))+'">'+esc(c)+'</button>').join("");cats.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{active=b.dataset.cat;renderCats();render()}))}
 fetch(CSV_URL,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Menu CSV unavailable");return r.text()}).then(t=>{
   dishes=parseCSV(t);
   const required=["category","item_name","description","price_inr","vegetarian","image_url"];
@@ -78,8 +117,8 @@ search.addEventListener("input",render);
 
 const cartModal=document.getElementById("cartModal"),cartItems=document.getElementById("cartItems"),cartCount=document.getElementById("cartCount"),cartTotal=document.getElementById("cartTotal"),cart=new Map();
 const money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
-function cartSummary(){let count=0,total=0;for(const item of cart.values()){count+=item.qty;total+=item.qty*item.price;}cartCount.textContent=count;cartTotal.textContent="Total: "+money(total);}
-function renderCart(){if(!cart.size){cartItems.innerHTML='<p class="cart-empty">Your cart is empty. Add dishes from the menu to get started.</p>';cartSummary();return;}cartItems.innerHTML=[...cart.entries()].map(([name,item])=>'<div class="cart-line"><div><strong>'+esc(name)+'</strong><small>'+money(item.price)+' each</small></div><div class="qty-control"><button type="button" data-action="minus" data-name="'+esc(name)+'" aria-label="Decrease quantity">−</button><strong>'+item.qty+'</strong><button type="button" data-action="plus" data-name="'+esc(name)+'" aria-label="Increase quantity">+</button></div><div>'+money(item.price*item.qty)+'<br><button class="remove-line" type="button" data-action="remove" data-name="'+esc(name)+'">Remove</button></div></div>').join("");cartSummary();}
+function cartSummary(){let count=0,total=0;for(const item of cart.values()){count+=item.qty;total+=item.qty*item.price;}cartCount.textContent=count;cartTotal.textContent=(language==="hi"?"कुल: ":"Total: ")+money(total);}
+function renderCart(){if(!cart.size){cartItems.innerHTML='<p class="cart-empty">'+(language==="hi"?"आपकी कार्ट खाली है। मेन्यू से आइटम जोड़ें।":"Your cart is empty. Add dishes from the menu to get started.")+'</p>';cartSummary();return;}cartItems.innerHTML=[...cart.entries()].map(([name,item])=>'<div class="cart-line"><div><strong>'+esc(name)+'</strong><small>'+money(item.price)+' each</small></div><div class="qty-control"><button type="button" data-action="minus" data-name="'+esc(name)+'" aria-label="Decrease quantity">−</button><strong>'+item.qty+'</strong><button type="button" data-action="plus" data-name="'+esc(name)+'" aria-label="Increase quantity">+</button></div><div>'+money(item.price*item.qty)+'<br><button class="remove-line" type="button" data-action="remove" data-name="'+esc(name)+'">'+(language==="hi"?"हटाएं":"Remove") +'</button></div></div>').join("");cartSummary();}
 content.addEventListener("click",e=>{const b=e.target.closest(".order-now");if(!b)return;const name=b.dataset.item,price=Number(b.dataset.price)||0;const current=cart.get(name)||{price,qty:0};current.qty=Math.min(99,current.qty+1);cart.set(name,current);renderCart();b.textContent="Added ✓";setTimeout(()=>{b.textContent="Add to Cart";},900);});
 cartItems.addEventListener("click",e=>{const b=e.target.closest("[data-action]");if(!b)return;const name=b.dataset.name,item=cart.get(name);if(!item)return;if(b.dataset.action==="plus")item.qty=Math.min(99,item.qty+1);if(b.dataset.action==="minus")item.qty-=1;if(b.dataset.action==="remove"||item.qty<=0)cart.delete(name);else cart.set(name,item);renderCart();});
 function openCart(){renderCart();cartModal.classList.add("open");document.body.classList.add("modal-open");}
